@@ -1,7 +1,8 @@
-# AI Marketing — 41–80 qadam (interaktiv sayt)
+# Aqljon — AI Akademiya (1–80 qadam, interaktiv sayt)
 
-AI Marketing bo'limining 3 va 4-modullarini (41–80 qadam) o'z ichiga olgan
-chiroyli, animatsiyali statik web-sayt. Yangi boshlovchilar uchun mo'ljallangan.
+To'liq AI kursi: **AI Media** (1–40) va **AI Marketing** (41–80) — 4 modul,
+80 qadam. aqljon.uz uslubidagi och, animatsiyali statik web-sayt.
+Yangi boshlovchilar uchun mo'ljallangan.
 
 ## Xususiyatlar
 
