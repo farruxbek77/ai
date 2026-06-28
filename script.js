@@ -162,6 +162,27 @@ function render() {
   loadProgress();
   observeReveal();
   observeActiveNav();
+  attachTilt();
+}
+
+/* ============ 3D TILT ON CARDS ============ */
+function attachTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(hover: none)').matches) return; // skip touch
+  const MAX = 6; // degrees
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('tilt');
+      card.style.transform = `translateY(-6px) rotateX(${(-py * MAX).toFixed(2)}deg) rotateY(${(px * MAX).toFixed(2)}deg)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('tilt');
+      card.style.transform = '';
+    });
+  });
 }
 
 /* ============ PROGRESS (localStorage) ============ */
@@ -236,7 +257,13 @@ function onScroll() {
   document.getElementById('scrollProgress').style.transform = `scaleX(${scrolled})`;
   document.getElementById('nav').classList.toggle('shrink', h.scrollTop > 40);
   document.getElementById('toTop').classList.toggle('show', h.scrollTop > 600);
+  // subtle parallax: shift the whole background layer
+  if (!prefersReduced) {
+    const bg = document.querySelector('.bg-deco');
+    if (bg) bg.style.transform = `translateY(${Math.min(h.scrollTop * 0.04, 60)}px)`;
+  }
 }
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ COUNTERS ============ */
 function animateCounters() {
